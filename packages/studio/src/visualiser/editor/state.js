@@ -64,6 +64,8 @@ const AppState = types
     compatibilityWarning: null,
     faceInfo: null,
     processingInfo: null,
+    lastBuildAt: null,
+    lastBuildDuration: null,
   }))
   .actions((self) => ({
     updateCode(newCode) {
@@ -78,6 +80,7 @@ const AppState = types
     process: flow(function* process(params) {
       self.ui.deHighlight();
       self.processing = true;
+      const startedAt = Date.now();
       try {
         const { shapes: mesh, compatibilityReplacements: replacements } =
           yield api.buildShapesFromCodeWithMetadata(
@@ -99,6 +102,8 @@ const AppState = types
           self.error = false;
         }
 
+        self.lastBuildAt = Date.now();
+        self.lastBuildDuration = self.lastBuildAt - startedAt;
         self.shapeLoaded = true;
       } catch (e) {
         console.error(e);
