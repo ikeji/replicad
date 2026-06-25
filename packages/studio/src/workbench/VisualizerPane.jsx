@@ -10,6 +10,7 @@ import { InfoBottomLeft, InfoTopRight } from "../components/FloatingInfo";
 import DownloadDialog from "../visualiser/editor/DownloadDialog";
 import ParamsEditor from "../visualiser/editor/ParamsEditor";
 import LoadingScreen from "../components/LoadingScreen";
+import StatusBar from "../components/StatusBar";
 import EditorViewer from "../viewers/EditorViewer";
 
 import { observer } from "mobx-react";
@@ -126,6 +127,8 @@ export default observer(function VisualizerPane() {
           <Loading size="3em" />
         </LoadingInfo>
       )}
+
+      <StatusBar />
     </>
   );
 });
