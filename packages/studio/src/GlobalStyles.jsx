@@ -2,25 +2,30 @@ import { createGlobalStyle } from "styled-components";
 
 import { normalize } from "polished";
 
+// Vite's base path (e.g. "/replicad/" on GitHub Pages, "/" in dev). The font
+// URLs live in a runtime JS string, so vite cannot rewrite them for us — we
+// have to prefix the base ourselves.
+const base = import.meta.env.BASE_URL;
+
 export default createGlobalStyle`
   ${normalize()}
 
   @font-face {
     font-family: "HKGrotesk";
     font-weight: 500;
-    src: url("/fonts/HKGrotesk-Regular.woff2") format("woff2");
+    src: url("${base}fonts/HKGrotesk-Regular.woff2") format("woff2");
    }
 
   @font-face {
     font-family: "HKGrotesk";
     font-weight: 300;
-    src: url("/fonts/HKGrotesk-Light.woff2") format("woff2");
+    src: url("${base}fonts/HKGrotesk-Light.woff2") format("woff2");
    }
 
   @font-face {
     font-family: "HKGrotesk";
     font-weight: bold;
-    src: url("/fonts/HKGrotesk-Bold.woff2") format("woff2");
+    src: url("${base}fonts/HKGrotesk-Bold.woff2") format("woff2");
    }
 
 
