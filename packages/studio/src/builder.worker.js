@@ -45,7 +45,7 @@ const evaluator = createBuilder({
       shapeFns: replicadShapeFns,
       oc,
       manifold,
-      fontPath: "/fonts/HKGrotesk-Regular.ttf",
+      fontPath: `${import.meta.env.BASE_URL}fonts/HKGrotesk-Regular.ttf`,
     };
   },
 });
