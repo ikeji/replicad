@@ -1,0 +1,2 @@
+// @license © 2020 Google LLC. Licensed under the Apache License, Version 2.0.
+const p=async(e=[{}])=>(Array.isArray(e)||(e=[e]),new Promise((c,a)=>{const n=document.createElement("input");n.type="file";const l=[...e.map(i=>i.mimeTypes||[]).join(),e.map(i=>i.extensions||[]).join()].join();let t;n.multiple=e[0].multiple||!1,n.accept=l||"";const o=()=>t(a);e[0].setupLegacyCleanupAndRejection&&(t=e[0].setupLegacyCleanupAndRejection(o)),n.addEventListener("change",()=>{typeof t=="function"&&t(),c(n.multiple?Array.from(n.files):n.files[0])}),n.click()}));export{p as default};
