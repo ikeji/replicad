@@ -11,7 +11,7 @@ const mapExt = (ext) => {
   return ext;
 };
 
-export default async function saveShapes(shapeId, fileType = "stl", code) {
+export async function prepareShapeFiles(shapeId, fileType = "stl", code) {
   const defaultName =
     code && (await builderAPI.extractDefaultNameFromCode(code));
   const shapes = await builderAPI.exportShape(fileType, shapeId);
@@ -19,12 +19,14 @@ export default async function saveShapes(shapeId, fileType = "stl", code) {
     const { blob, name } = shapes[0];
     const ext = mapExt(fileType);
 
-    await fileSave(blob, {
-      fileName: `${defaultName || name || "shape"}.${ext}`,
-      extensions: [`.${ext}`],
-      description: `Save ${defaultName || name || "shape"} as ${fileType}`,
-    });
-    return;
+    return {
+      blob,
+      options: {
+        fileName: `${defaultName || name || "shape"}.${ext}`,
+        extensions: [`.${ext}`],
+        description: `Save ${defaultName || name || "shape"} as ${fileType}`,
+      },
+    };
   }
 
   const zip = new JSZip();
@@ -32,10 +34,22 @@ export default async function saveShapes(shapeId, fileType = "stl", code) {
     zip.file(`${shape.name || `shape-${i}`}.${mapExt(fileType)}`, shape.blob);
   });
   const zipBlob = await zip.generateAsync({ type: "blob" });
-  await fileSave(zipBlob, {
-    id: "exports",
-    description: "Save zip",
-    fileName: `${defaultName || "shapes"}.zip`,
-    extensions: [".zip"],
-  });
+  return {
+    blob: zipBlob,
+    options: {
+      id: "exports",
+      description: "Save zip",
+      fileName: `${defaultName || "shapes"}.zip`,
+      extensions: [".zip"],
+    },
+  };
+}
+
+export function savePreparedFile({ blob, options }) {
+  return fileSave(blob, options);
+}
+
+export default async function saveShapes(shapeId, fileType = "stl", code) {
+  const prepared = await prepareShapeFiles(shapeId, fileType, code);
+  await savePreparedFile(prepared);
 }
