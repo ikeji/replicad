@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { renderToString } from "react-dom/server";
 
 import styled from "styled-components";
-import { fileSave } from "browser-fs-access";
 
 import { Button, ButtonBar } from "../../components/Button";
 import {
@@ -12,12 +11,18 @@ import {
   DialogButtons,
 } from "../../components/Dialog.jsx";
 
-import saveShape from "../../utils/saveShape";
+import { prepareShapeFiles, savePreparedFile } from "../../utils/saveShape";
 import useEditorStore from "./useEditorStore";
 import SVGViewer from "../../viewers/SVGViewer";
 
 const Warning = styled.p`
   color: #b45309;
+  font-size: 0.9em;
+  margin-top: 0.5em;
+`;
+
+const ErrorMessage = styled.p`
+  color: var(--color-error, #b91c1c);
   font-size: 0.9em;
   margin-top: 0.5em;
 `;
@@ -53,61 +58,87 @@ export default function DownloadDialog({ onClose }) {
   const [saveMode, setSaveMode] = useState(
     isSVG ? "svg" : hasMeshShapes ? "stl" : "step"
   );
+  const [preparedFile, setPreparedFile] = useState(null);
+  const [generating, setGenerating] = useState(false);
+  const [generationError, setGenerationError] = useState(false);
+
+  const changeSaveMode = (mode) => {
+    setSaveMode(mode);
+    setPreparedFile(null);
+    setGenerationError(false);
+  };
 
   const isStepMode =
     saveMode === "step" || saveMode === "step-assembly";
 
-  const onDownload = async () => {
-    if (saveMode === "svg") {
-      await fileSave(
-        new Blob(
-          [
-            renderToString(
-              <SVGViewer
-                shape={store.currentMesh}
-                withGrid={false}
-                rawWindow
-                defaultColor="black"
-              />
-            ),
-          ],
-          {
-            type: "image/svg+xml",
-          }
-        ),
-        {
-          id: "exports",
-          fileName: `${
-            store.currentMesh.length === 1
-              ? store.currentMesh[0]?.name
-              : "replicad-image"
-          }.svg`,
-          description: "SVG file of the current geometry",
-          extensions: [".svg"],
-        }
-      );
-    } else if (saveMode === "json") {
-      await fileSave(
-        new Blob([JSON.stringify(store.currentMesh)], {
-          type: "application/json",
-        }),
-        {
-          id: "exports",
-          fileName: "defaultGeometry.json",
-          description: "JSON file containing the geometry",
-          extensions: [".json"],
-        }
-      );
-    } else {
-      try {
-        await saveShape("defaultShape", saveMode, store.code.current);
-      } catch (e) {
-        console.error(e);
-      } finally {
-        console.log("ending");
+  const onGenerate = async () => {
+    setGenerating(true);
+    setGenerationError(false);
+    try {
+      let file;
+      if (saveMode === "svg") {
+        file = {
+          blob: new Blob(
+            [
+              renderToString(
+                <SVGViewer
+                  shape={store.currentMesh}
+                  withGrid={false}
+                  rawWindow
+                  defaultColor="black"
+                />
+              ),
+            ],
+            {
+              type: "image/svg+xml",
+            }
+          ),
+          options: {
+            id: "exports",
+            fileName: `${
+              store.currentMesh.length === 1
+                ? store.currentMesh[0]?.name
+                : "replicad-image"
+            }.svg`,
+            description: "SVG file of the current geometry",
+            extensions: [".svg"],
+          },
+        };
+      } else if (saveMode === "json") {
+        file = {
+          blob: new Blob([JSON.stringify(store.currentMesh)], {
+            type: "application/json",
+          }),
+          options: {
+            id: "exports",
+            fileName: "defaultGeometry.json",
+            description: "JSON file containing the geometry",
+            extensions: [".json"],
+          },
+        };
+      } else {
+        file = await prepareShapeFiles(
+          "defaultShape",
+          saveMode,
+          store.code.current
+        );
       }
+      setPreparedFile(file);
+    } catch (e) {
+      console.error(e);
+      setGenerationError(true);
+    } finally {
+      setGenerating(false);
     }
+  };
 
+  const onDownload = async () => {
+    try {
+      await savePreparedFile(preparedFile);
+    } catch (e) {
+      console.error(e);
+      return;
+    }
     onClose();
   };
 
@@ -123,7 +154,7 @@ export default function DownloadDialog({ onClose }) {
               <input
                 checked={saveMode === "svg"}
                 type="radio"
-                onClick={() => setSaveMode("svg")}
+                onClick={() => changeSaveMode("svg")}
               />
               <span>SVG</span>
             </label>
@@ -133,7 +164,7 @@ export default function DownloadDialog({ onClose }) {
                 <input
                   checked={saveMode === "step"}
                   type="radio"
-                  onClick={() => setSaveMode("step")}
+                  onClick={() => changeSaveMode("step")}
                 />
                 <span>STEP</span>
               </label>
@@ -141,7 +172,7 @@ export default function DownloadDialog({ onClose }) {
                 <input
                   checked={saveMode === "step-assembly"}
                   type="radio"
-                  onClick={() => setSaveMode("step-assembly")}
+                  onClick={() => changeSaveMode("step-assembly")}
                 />
                 <span>STEP assembly</span>
               </label>
@@ -149,7 +180,7 @@ export default function DownloadDialog({ onClose }) {
                 <input
                   checked={saveMode === "stl"}
                   type="radio"
-                  onClick={() => setSaveMode("stl")}
+                  onClick={() => changeSaveMode("stl")}
                 />
                 <span>STL</span>
               </label>
@@ -157,7 +188,7 @@ export default function DownloadDialog({ onClose }) {
                 <input
                   checked={saveMode === "stl-binary"}
                   type="radio"
-                  onClick={() => setSaveMode("stl-binary")}
+                  onClick={() => changeSaveMode("stl-binary")}
                 />
                 <span>STL (binary)</span>
               </label>
@@ -167,7 +198,7 @@ export default function DownloadDialog({ onClose }) {
             <input
               checked={saveMode === "json"}
               type="radio"
-              onClick={() => setSaveMode("json")}
+              onClick={() => changeSaveMode("json")}
             />
             <span>JSON</span>
           </label>
@@ -179,13 +210,24 @@ export default function DownloadDialog({ onClose }) {
               : "STEP export is not available for mesh shapes. Use STL instead."}
           </Warning>
         )}
+        {generationError && (
+          <ErrorMessage>
+            Failed to generate the file. See the console for details.
+          </ErrorMessage>
+        )}
       </DialogBody>
       <DialogButtons>
         <ButtonBar>
           <Button onClick={onClose}>Close</Button>
-          <Button solid onClick={onDownload}>
-            Download
-          </Button>
+          {preparedFile ? (
+            <Button solid onClick={onDownload}>
+              Download
+            </Button>
+          ) : (
+            <Button solid disabled={generating} onClick={onGenerate}>
+              {generating ? "Generating…" : "Generate"}
+            </Button>
+          )}
         </ButtonBar>
       </DialogButtons>
     </Dialog>
