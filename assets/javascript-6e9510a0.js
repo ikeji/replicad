@@ -1,4 +1,4 @@
-import{conf as t,language as e}from"./typescript-3ebeddf9.js";import"./Workbench-3efe02de.js";import"./index-9535a8fd.js";/*!-----------------------------------------------------------------------------
+import{conf as t,language as e}from"./typescript-4836f403.js";import"./Workbench-fe668c9a.js";import"./index-7a132dd6.js";/*!-----------------------------------------------------------------------------
  * Copyright (c) Microsoft Corporation. All rights reserved.
  * Version: 0.51.0(67d664a32968e19e2eb08b696a92463804182ae4)
  * Released under the MIT license
