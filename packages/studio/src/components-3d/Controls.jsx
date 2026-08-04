@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { OrbitControls, GizmoHelper, GizmoViewport } from "@react-three/drei";
 import Stage from "./Stage.jsx";
+import ViewportShortcuts from "./ViewportShortcuts.jsx";
 
 const Controls = React.memo(
   React.forwardRef(function Controls(
@@ -28,9 +29,11 @@ export default React.memo(function Scene({
   hideGizmo,
   center,
   enableDamping = true,
+  enableViewShortcuts = false,
   children,
 }) {
   const controlsRef = useRef();
+  const boundsRef = useRef({ radius: 0, center: null, top: 0 });
 
   return (
     <>
@@ -39,7 +42,10 @@ export default React.memo(function Scene({
         ref={controlsRef}
         enableDamping={enableDamping}
       />
-      <Stage controls={controlsRef} center={center}>
+      {enableViewShortcuts && (
+        <ViewportShortcuts controls={controlsRef} boundsRef={boundsRef} />
+      )}
+      <Stage controls={controlsRef} center={center} boundsRef={boundsRef}>
         {children}
       </Stage>
     </>
