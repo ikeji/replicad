@@ -46,6 +46,7 @@ export default function Stage({
   children,
   center,
   controls,
+  boundsRef,
   ...props
 }) {
   const camera = useThree((state) => state.camera);
@@ -80,6 +81,14 @@ export default function Stage({
       const sphere = new THREE.Sphere();
       box3.getBoundingSphere(sphere);
       modelCenter.current.copy(sphere.center);
+
+      if (boundsRef) {
+        boundsRef.current = {
+          radius: sphere.radius,
+          center: sphere.center.clone(),
+          top: box3.max.z,
+        };
+      }
 
       set((prev) => ({
         radius: sphere.radius,

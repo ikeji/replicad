@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { observer } from "mobx-react";
 import debounce from "debounce";
+import styled from "styled-components";
 
 import Canvas from "./Canvas.jsx";
 import Material, { MeshMaterial } from "./Material.jsx";
+import ViewShortcutsHelp from "../components/ViewShortcutsHelp.jsx";
 
 import Controls from "../components-3d/Controls.jsx";
 import ShapeGeometry from "../components-3d/ShapeGeometry.jsx";
@@ -11,6 +13,12 @@ import DefaultGeometry from "../components-3d/DefaultGeometry.jsx";
 import InfiniteGrid from "../components-3d/InfiniteGrid.jsx";
 
 import SVGViewer from "./SVGViewer.jsx";
+
+const ViewerWrapper = styled.div`
+  position: relative;
+  width: 100%;
+  height: 100%;
+`;
 
 const useSelection = () => {
   const [selected, setSelected] = useState(null);
@@ -83,40 +91,43 @@ export default observer(function EditorViewer({
   }
 
   return (
-    <Canvas
-      orthographic
-      onCreated={(state) => (state.gl.localClippingEnabled = true)}
-    >
-      <InfiniteGrid />
+    <ViewerWrapper>
+      <Canvas
+        orthographic
+        onCreated={(state) => (state.gl.localClippingEnabled = true)}
+      >
+        <InfiniteGrid />
 
-      <Controls enableDamping={false}>
-        {hasError ? (
-          <DefaultGeometry />
-        ) : shape.length ? (
-          shape.map((s) => (
+        <Controls enableDamping={false} enableViewShortcuts>
+          {hasError ? (
+            <DefaultGeometry />
+          ) : shape.length ? (
+            shape.map((s) => (
+              <ShapeGeometry
+                key={s.name}
+                shape={s}
+                FaceMaterial={Material}
+                MeshFaceMaterial={MeshMaterial}
+                clipDirection={clipDirection}
+                clipConstant={clipConstant}
+              />
+            ))
+          ) : (
             <ShapeGeometry
-              key={s.name}
-              shape={s}
+              facesHighlight={faceSelected}
+              edgesHighlight={edgeSelected}
+              shape={shape}
               FaceMaterial={Material}
               MeshFaceMaterial={MeshMaterial}
+              onEdgeClick={updateEdgeSelected}
+              onFaceClick={updateFaceSelected}
               clipDirection={clipDirection}
               clipConstant={clipConstant}
             />
-          ))
-        ) : (
-          <ShapeGeometry
-            facesHighlight={faceSelected}
-            edgesHighlight={edgeSelected}
-            shape={shape}
-            FaceMaterial={Material}
-            MeshFaceMaterial={MeshMaterial}
-            onEdgeClick={updateEdgeSelected}
-            onFaceClick={updateFaceSelected}
-            clipDirection={clipDirection}
-            clipConstant={clipConstant}
-          />
-        )}
-      </Controls>
-    </Canvas>
+          )}
+        </Controls>
+      </Canvas>
+      <ViewShortcutsHelp />
+    </ViewerWrapper>
   );
 });
