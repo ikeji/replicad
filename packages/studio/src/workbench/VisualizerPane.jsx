@@ -104,6 +104,7 @@ export default observer(function VisualizerPane() {
           hasError={store.hasError}
           clipDirection={store.ui.clip.planeVector}
           clipConstant={store.ui.clip.position}
+          onClipPositionChange={(v) => store.ui.clip.setPosition(v)}
           onSelected={store.ui.changeHighlight}
         />
       ) : (

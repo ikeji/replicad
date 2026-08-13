@@ -30,10 +30,13 @@ export default React.memo(function Scene({
   center,
   enableDamping = true,
   enableViewShortcuts = false,
+  boundsRef: externalBoundsRef,
+  cameraLockRef,
   children,
 }) {
   const controlsRef = useRef();
-  const boundsRef = useRef({ radius: 0, center: null, top: 0 });
+  const internalBoundsRef = useRef({ radius: 0, center: null, top: 0 });
+  const boundsRef = externalBoundsRef || internalBoundsRef;
 
   return (
     <>
@@ -45,7 +48,12 @@ export default React.memo(function Scene({
       {enableViewShortcuts && (
         <ViewportShortcuts controls={controlsRef} boundsRef={boundsRef} />
       )}
-      <Stage controls={controlsRef} center={center} boundsRef={boundsRef}>
+      <Stage
+        controls={controlsRef}
+        center={center}
+        boundsRef={boundsRef}
+        cameraLockRef={cameraLockRef}
+      >
         {children}
       </Stage>
     </>

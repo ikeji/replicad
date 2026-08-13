@@ -4,6 +4,31 @@ import { useFrame, useThree } from "@react-three/fiber";
 
 const MIN_CAMERA_RANGE = 5000;
 
+const objectBox = new THREE.Box3();
+
+// Same as Box3.setFromObject, but skips helper objects (e.g. the clipping
+// plane visualisation) that should not count as part of the model.
+const expandBoxSkippingHelpers = (object, box) => {
+  if (object.userData.excludeFromBounds) return;
+
+  const geometry = object.geometry;
+  if (geometry) {
+    if (geometry.boundingBox === null) geometry.computeBoundingBox();
+    if (!geometry.boundingBox.isEmpty()) {
+      objectBox.copy(geometry.boundingBox).applyMatrix4(object.matrixWorld);
+      box.union(objectBox);
+    }
+  }
+
+  for (const child of object.children) expandBoxSkippingHelpers(child, box);
+};
+
+const measureBox = (root) => {
+  const box = new THREE.Box3();
+  expandBoxSkippingHelpers(root, box);
+  return box;
+};
+
 const updateCameraClipping = (camera, radius, center) => {
   if (!Number.isFinite(radius) || radius <= 0) return false;
 
@@ -47,6 +72,7 @@ export default function Stage({
   center,
   controls,
   boundsRef,
+  cameraLockRef,
   ...props
 }) {
   const camera = useThree((state) => state.camera);
@@ -66,16 +92,19 @@ export default function Stage({
 
     const updateBounds = () => {
       if (!outer.current || !inner.current) return 0;
+      // While a gizmo drag is in progress the viewport must stay put, so
+      // skip remeasuring (and the camera moves a radius change triggers).
+      if (cameraLockRef?.current) return radius;
 
       outer.current.updateWorldMatrix(true, true);
-      const box3 = new THREE.Box3().setFromObject(inner.current);
+      const box3 = measureBox(inner.current);
 
       if (center) {
         const centerPoint = new THREE.Vector3();
         box3.getCenter(centerPoint);
         outer.current.position.set(-centerPoint.x, -centerPoint.y, -centerPoint.z);
         outer.current.updateWorldMatrix(true, true);
-        box3.setFromObject(inner.current);
+        box3.copy(measureBox(inner.current));
       }
 
       const sphere = new THREE.Sphere();

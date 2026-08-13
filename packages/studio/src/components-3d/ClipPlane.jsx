@@ -98,6 +98,12 @@ export default function ClipPlane({ clippingPlane, sideColor, children }) {
     const planeGeom = new THREE.PlaneGeometry();
     const planeMesh = new THREE.Mesh(planeGeom, planeStencilMat);
 
+    // Keep the model bounds (used for camera placement) unaffected by these
+    // helper objects.
+    front.userData.excludeFromBounds = true;
+    back.userData.excludeFromBounds = true;
+    planeMesh.userData.excludeFromBounds = true;
+
     planeMesh.quaternion.setFromUnitVectors(
       forwardVector,
       clippingPlane.normal

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import ClipPlaneGizmo from "../components-3d/ClipPlaneGizmo.jsx";
 import { observer } from "mobx-react";
 import debounce from "debounce";
 import styled from "styled-components";
@@ -79,9 +80,12 @@ export default observer(function EditorViewer({
   onSelected,
   clipDirection,
   clipConstant,
+  onClipPositionChange,
 }) {
   const { updateEdgeSelected, updateFaceSelected, faceSelected, edgeSelected } =
     useClickHighlight(selectMode, onSelected);
+  const boundsRef = useRef({ radius: 0, center: null, top: 0 });
+  const cameraLockRef = useRef(false);
 
   if (
     shape &&
@@ -101,7 +105,22 @@ export default observer(function EditorViewer({
       >
         <InfiniteGrid />
 
-        <Controls enableDamping={false} enableViewShortcuts>
+        {clipDirection && onClipPositionChange && (
+          <ClipPlaneGizmo
+            clipDirection={clipDirection}
+            clipConstant={clipConstant}
+            boundsRef={boundsRef}
+            cameraLockRef={cameraLockRef}
+            onPositionChange={onClipPositionChange}
+          />
+        )}
+
+        <Controls
+          enableDamping={false}
+          enableViewShortcuts
+          boundsRef={boundsRef}
+          cameraLockRef={cameraLockRef}
+        >
           {hasError ? (
             <DefaultGeometry />
           ) : shape.length ? (
