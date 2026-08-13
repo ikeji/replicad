@@ -124,9 +124,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/flow9/flow9.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/freemarker2/freemarker2.js": {
-    "file": "assets/freemarker2-197e4a00.js",
+    "file": "assets/freemarker2-4a6160c7.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -148,9 +148,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/graphql/graphql.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/handlebars/handlebars.js": {
-    "file": "assets/handlebars-8a8d0b0d.js",
+    "file": "assets/handlebars-db4e93c5.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -162,9 +162,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/hcl/hcl.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/html/html.js": {
-    "file": "assets/html-a3fd3219.js",
+    "file": "assets/html-4a22d807.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -181,10 +181,10 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/java/java.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/javascript/javascript.js": {
-    "file": "assets/javascript-6955812e.js",
+    "file": "assets/javascript-834a4035.js",
     "imports": [
       "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/typescript/typescript.js",
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -211,9 +211,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/lexon/lexon.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/liquid/liquid.js": {
-    "file": "assets/liquid-cd25b4de.js",
+    "file": "assets/liquid-a5e3c603.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -235,9 +235,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/markdown/markdown.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/mdx/mdx.js": {
-    "file": "assets/mdx-7654e020.js",
+    "file": "assets/mdx-7d6dd790.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -319,9 +319,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/pug/pug.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/python/python.js": {
-    "file": "assets/python-872bd5d4.js",
+    "file": "assets/python-2b9f6c00.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -338,9 +338,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/r/r.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/razor/razor.js": {
-    "file": "assets/razor-c2553916.js",
+    "file": "assets/razor-7aafa3e4.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -442,9 +442,9 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/twig/twig.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/typescript/typescript.js": {
-    "file": "assets/typescript-a6914c67.js",
+    "file": "assets/typescript-b274173f.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -466,54 +466,54 @@
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/wgsl/wgsl.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/xml/xml.js": {
-    "file": "assets/xml-72cf9706.js",
+    "file": "assets/xml-680ad828.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/xml/xml.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/yaml/yaml.js": {
-    "file": "assets/yaml-7b035b79.js",
+    "file": "assets/yaml-b0fdf7a8.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/basic-languages/yaml/yaml.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/css/cssMode.js": {
-    "file": "assets/cssMode-b3f4701b.js",
+    "file": "assets/cssMode-f2a375f4.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/css/cssMode.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/html/htmlMode.js": {
-    "file": "assets/htmlMode-87d6cfa7.js",
+    "file": "assets/htmlMode-024fa5d6.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/html/htmlMode.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/json/jsonMode.js": {
-    "file": "assets/jsonMode-be64da92.js",
+    "file": "assets/jsonMode-9890aaa0.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
     "src": "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/json/jsonMode.js"
   },
   "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/typescript/tsMode.js": {
-    "file": "assets/tsMode-d31f4607.js",
+    "file": "assets/tsMode-146bf75a.js",
     "imports": [
-      "_Workbench-d4185a5f.js",
+      "_Workbench-314958e5.js",
       "index.html"
     ],
     "isDynamicEntry": true,
@@ -536,7 +536,7 @@
     "file": "assets/Workbench-2335c6c1.css",
     "src": "Workbench.css"
   },
-  "_Workbench-d4185a5f.js": {
+  "_Workbench-314958e5.js": {
     "assets": [
       "assets/codicon-0f1d5219.ttf"
     ],
@@ -638,7 +638,7 @@
       "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/json/jsonMode.js",
       "../../node_modules/.pnpm/monaco-editor@0.51.0/node_modules/monaco-editor/esm/vs/language/typescript/tsMode.js"
     ],
-    "file": "assets/Workbench-d4185a5f.js",
+    "file": "assets/Workbench-314958e5.js",
     "imports": [
       "index.html"
     ],
@@ -653,9 +653,9 @@
       "../../node_modules/.pnpm/browser-fs-access@0.20.5/node_modules/browser-fs-access/dist/fs-access/file-save.mjs",
       "../../node_modules/.pnpm/browser-fs-access@0.20.5/node_modules/browser-fs-access/dist/legacy/file-save.mjs",
       "../../node_modules/.pnpm/workbox-window@7.3.0/node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
-      "_Workbench-d4185a5f.js"
+      "_Workbench-314958e5.js"
     ],
-    "file": "assets/index-d6ec64e3.js",
+    "file": "assets/index-9863ed95.js",
     "isEntry": true,
     "src": "index.html"
   },
