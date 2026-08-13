@@ -42,13 +42,16 @@ const ShapeGeometry = ({
   const FaceMaterialToUse =
     shape.solidType === "mesh" ? MeshFaceMaterial : FaceMaterial;
 
+  // Keep the same Plane instance while only the constant changes (e.g. when
+  // dragging the clip plane gizmo), so ClipPlane does not rebuild its
+  // stencil meshes on every frame.
   const clippingPlane = useMemo(() => {
     if (!clipDirection) return null;
     const plane = new Plane();
     plane.normal.set(...clipDirection);
-    plane.constant = clipConstant;
     return plane;
-  }, [clipDirection, clipConstant]);
+  }, [clipDirection]);
+  if (clippingPlane) clippingPlane.constant = clipConstant;
 
   return (
     <>

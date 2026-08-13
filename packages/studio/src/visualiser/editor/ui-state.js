@@ -32,6 +32,10 @@ const ClipConfig = types.optional(
       setConstant(newConstant) {
         self.constant = newConstant;
       },
+      // Inverse of the `position` view, used when dragging the plane in 3D
+      setPosition(newPosition) {
+        self.constant = self.plane === "XY" ? newPosition : -newPosition;
+      },
     })),
   {}
 );
