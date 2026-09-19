@@ -73,6 +73,9 @@ export default types.optional(
           get listeningFileOnDisk() {
             return !!fileHandle.get();
           },
+          get fileNameOnDisk() {
+            return fileHandle.get()?.name || null;
+          },
         },
         actions: {
           startListening(newFileHandle) {

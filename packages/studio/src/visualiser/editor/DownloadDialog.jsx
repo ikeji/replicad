@@ -44,6 +44,25 @@ const Choices = styled.div`
   }
 `;
 
+const timestamp = (date = new Date()) => {
+  const pad = (n) => String(n).padStart(2, "0");
+  return (
+    `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}` +
+    `-${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`
+  );
+};
+
+// When the code comes from a file on disk, name the export after it
+const withSourceFileName = (file, sourceFileName) => {
+  if (!sourceFileName) return file;
+  const baseName = sourceFileName.replace(/\.[^.]+$/, "");
+  const ext = file.options.extensions[0];
+  return {
+    ...file,
+    options: { ...file.options, fileName: `${baseName}-${timestamp()}${ext}` },
+  };
+};
+
 export default function DownloadDialog({ onClose }) {
   const store = useEditorStore();
 
@@ -134,7 +153,9 @@ export default function DownloadDialog({ onClose }) {
 
   const onDownload = async () => {
     try {
-      await savePreparedFile(preparedFile);
+      await savePreparedFile(
+        withSourceFileName(preparedFile, store.code.fileNameOnDisk)
+      );
     } catch (e) {
       console.error(e);
       return;
