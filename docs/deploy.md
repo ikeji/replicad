@@ -32,9 +32,12 @@ worktree を使って `gh-pages` ブランチの中身を新しいビルドで�
 ```sh
 cd <リポジトリルート>
 git fetch origin gh-pages
-git worktree add /tmp/gh-pages -B gh-pages origin/gh-pages
+# ローカルの gh-pages を checkout する（無ければ origin/gh-pages から自動で作られる）
+git worktree add /tmp/gh-pages gh-pages
 
 cd /tmp/gh-pages
+# origin 側が進んでいれば取り込む。ローカルが先行しているだけなら何も起きない
+git merge --ff-only origin/gh-pages
 git rm -rq .
 cp -r <リポジトリルート>/packages/studio/dist/. .
 
@@ -48,6 +51,11 @@ git commit -m "Deploy replicad studio (<変更内容の要約>)"
 
 コミットメッセージにはビルド元の main ブランチのコミットハッシュを書いておくと
 後から追跡しやすい。
+
+`git worktree add ... -B gh-pages origin/gh-pages` は使わない。ローカルの `gh-pages` を
+`origin/gh-pages` に強制的に合わせ直すため、まだ push していないデプロイコミットが
+あると捨ててしまう。`git merge --ff-only` が失敗した場合はローカルと origin が
+分岐しているので、どちらを残すか確認してから進める。
 
 ## 3. push と後片付け
 
