@@ -8,16 +8,19 @@ replicad studio を GitHub Pages（`gh-pages` ブランチ）にデプロイす�
 ## 1. ビルド
 
 ```sh
-# 依存関係のインストール（package.json の packageManager に従い corepack 経由で pnpm を使う）
-corepack pnpm install
+# 依存関係のインストール（package.json の packageManager に従い corepack 経由で npm を使う）
+corepack npm ci
 
 # studio が依存するワークスペースパッケージ（replicad 本体など）をビルド
-corepack pnpm prepare-packages
+corepack npm run prepare-packages
 
-# studio 本体をベースパス付きでビルド
+# studio 本体をベースパス付きでビルド（-- 以降が vite build に渡る）
 cd packages/studio
-corepack pnpm build --base=/replicad/
+corepack npm run build -- --base=/replicad/
 ```
+
+upstream が v1.1.0 で pnpm から npm に移行したため、`corepack pnpm ...` は
+packageManager の不一致でエラーになる。
 
 ビルド後、`packages/studio/dist/index.html` 内のアセット参照が
 `/replicad/assets/...` になっていることを確認する。
@@ -64,4 +67,6 @@ push から反映まで少し時間がかかることがある。studio は PWA�
 - upstream の CI（`.github/workflows/publish-studio.yml`）は Cloudflare Pages への
   デプロイ用であり、この GitHub Pages デプロイとは別物。
 - サブパス配信への対応（アセット URL への `import.meta.env.BASE_URL` 付与や
-  `BrowserRouter` の `basename` 設定）はコミット `50b3263` で実装済み。
+  `BrowserRouter` の `basename` 設定）はコミット
+  "Support subpath deployment (GitHub Pages)" で実装済み
+  （upstream への rebase でハッシュが変わるため、タイトルで参照する）。
